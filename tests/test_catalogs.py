@@ -93,3 +93,28 @@ def test_rendered_playbooks_have_all_operational_sections():
         path = ROOT / "docs/playbooks" / f"{record['slug']}.md"
         text = path.read_text(encoding="utf-8")
         assert all(heading in text for heading in headings)
+
+
+def test_uncommon_technique_catalog_is_complete_and_unique():
+    data = yaml.safe_load((ROOT / "data/uncommon-techniques.yml").read_text(encoding="utf-8"))
+    techniques = data["techniques"]
+    assert len(techniques) == 76
+    assert [item["id"] for item in techniques] == [f"UC-{number:03d}" for number in range(1, 77)]
+    assert len({item["name"] for item in techniques}) == 76
+    required = {"id", "name", "domain", "evidence", "specialist"}
+    for item in techniques:
+        assert required <= item.keys()
+        assert isinstance(item["specialist"], bool)
+
+
+def test_every_uncommon_domain_has_specialist_routing():
+    data = yaml.safe_load((ROOT / "data/uncommon-techniques.yml").read_text(encoding="utf-8"))
+    by_domain = {}
+    for item in data["techniques"]:
+        by_domain.setdefault(item["domain"], []).append(item)
+    high_risk = {
+        "identity-trust", "virtualization", "edge", "firmware", "kernel",
+        "control-plane", "cloud-identity",
+    }
+    for domain in high_risk:
+        assert any(item["specialist"] for item in by_domain[domain])

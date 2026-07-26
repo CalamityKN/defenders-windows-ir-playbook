@@ -23,6 +23,9 @@ Last updated: 2026-07-26
 - [x] Safe synthetic read/archive/internal-transfer exercise and printable field card
 - [x] Phase 5 structured schema and 56 scenario-specific standalone threat playbooks
 - [x] Playbook generation, catalog index, required-section validation, and coverage tests
+- [x] Phase 6 catalog of 76 uncommon techniques with evidence and specialist routing
+- [x] Host, identity/PKI, virtualization/edge/firmware, and long-dwell deep dives
+- [x] Enterprise coordinated-eviction gates, action matrix, sequencing, and validation
 
 ## Phase 2 remaining
 
@@ -60,8 +63,13 @@ Last updated: 2026-07-26
 
 ## Phase 6: uncommon techniques and coordinated eviction
 
-- [ ] Specialist deep dives and validated evidence paths
-- [ ] Coordinated eviction plans for AD, AD CS, federation, cloud, and edge compromise
+- [x] Specialist deep dives and evidence paths for uncommon host, identity, software-trust,
+      alternate runtime, virtualization, network, edge, radio, kernel, and firmware areas
+- [x] Long-dwell valid-credential behavioral hunting and negative-evidence requirements
+- [x] Coordinated eviction plans for AD, AD CS, federation, cloud, deployment, backup,
+      hypervisor, edge, and firmware compromise
+- [ ] Execute coordinated-eviction tabletop and isolated trust-recovery exercises with
+      identity, PKI, network, platform, backup, legal, and business owners (Phase 7)
 
 ## Phase 7: exercises and release
 

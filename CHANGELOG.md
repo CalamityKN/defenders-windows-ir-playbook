@@ -27,6 +27,13 @@ All notable changes follow Keep a Changelog principles.
   security-tool tampering, nation-state tradecraft, telemetry loss, and firmware/edge risk.
 - Playbook catalog index plus automated count, identifier, uniqueness, required-field,
   rendered-section, and source validation.
+- Uncommon-technique catalog with 76 evidence paths and explicit specialist-routing flags.
+- Deep dives for obscure host persistence/execution, identity and certificate trust,
+  software supply/control planes, virtualization, edge, radio, kernel, and firmware.
+- Long-dwell valid-credential hunting guidance based on relationship, sequence, rarity,
+  cumulative behavior, and bounded negative evidence.
+- Coordinated-eviction readiness gates, synchronized action matrix, stop conditions,
+  independent validation, staged restoration, and re-entry monitoring.
 
 ### Changed
 

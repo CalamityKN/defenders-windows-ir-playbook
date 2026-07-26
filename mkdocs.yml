@@ -60,6 +60,13 @@ nav:
       - Validation exercise: exercises/synthetic-exfiltration.md
       - Field card: quick-start/exfiltration-card.md
   - Threat playbooks: playbooks/index.md
+  - Uncommon techniques:
+      - Investigation model: uncommon-techniques/index.md
+      - Host persistence and execution: uncommon-techniques/host-surfaces.md
+      - Identity and software trust: uncommon-techniques/identity-trust.md
+      - Virtualization, edge, and firmware: uncommon-techniques/virtualization-edge-firmware.md
+      - Long-dwell intrusions: uncommon-techniques/long-dwell.md
+      - Coordinated eviction: uncommon-techniques/coordinated-eviction.md
   - Telemetry: telemetry/event-catalog.md
   - Containment: containment/decision-framework.md
   - Eradication: eradication/eradication.md

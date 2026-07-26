@@ -1,0 +1,82 @@
+schema_version: 1
+rules:
+  - "Presence in a capable location is not proof of maliciousness."
+  - "Preserve configuration, backing files, ACLs, owner, timestamps, transaction evidence, and execution correlation."
+  - "Specialist escalation means do not improvise remediation on a live production trust boundary."
+techniques:
+  - {id: UC-001, name: WMI permanent event consumers, domain: host-persistence, evidence: "root/subscription filters, consumers, bindings; WMI-Activity; Sysmon 19–21; repository; creator process", specialist: false}
+  - {id: UC-002, name: COM hijacking, domain: host-persistence, evidence: "CLSID/AppID/proxy registration, per-user overrides, DLL/file timeline, process image loads, package baseline", specialist: false}
+  - {id: UC-003, name: Time providers, domain: identity-trust, evidence: "time-service provider configuration, DLL/signature, service logs, clock offset, fleet baseline", specialist: true}
+  - {id: UC-004, name: Netsh helper DLLs, domain: host-persistence, evidence: "helper registration, DLL/signature/hash, process loads, installer/change record", specialist: false}
+  - {id: UC-005, name: Print and port monitors, domain: host-persistence, evidence: "monitor configuration, backing DLL, spooler activity, signer, print-service logs, fleet prevalence", specialist: true}
+  - {id: UC-006, name: LSA extensions, domain: identity-trust, evidence: "LSA configuration, backing modules, signer, memory/module load, boot state", specialist: true}
+  - {id: UC-007, name: Password filters, domain: identity-trust, evidence: "notification package configuration, DLL, signer, DC scope, load evidence", specialist: true}
+  - {id: UC-008, name: Network providers, domain: identity-trust, evidence: "provider order/configuration, DLL, signer, logon process, fleet baseline", specialist: true}
+  - {id: UC-009, name: Credential providers, domain: identity-trust, evidence: "provider registration, CLSID/DLL, signer, logon UI behavior, deployment baseline", specialist: true}
+  - {id: UC-010, name: Security packages, domain: identity-trust, evidence: "LSA/security package configuration, module load, signer, authentication anomalies", specialist: true}
+  - {id: UC-011, name: Authentication packages, domain: identity-trust, evidence: "authentication package configuration, module load, signer, LSA state, DC/member scope", specialist: true}
+  - {id: UC-012, name: AppCertDlls, domain: host-persistence, evidence: "registry configuration, DLL, signer, process image loads, transaction logs", specialist: false}
+  - {id: UC-013, name: AppInit DLLs, domain: host-persistence, evidence: "AppInit configuration and secure-load settings, DLL, signer, image-load evidence", specialist: false}
+  - {id: UC-014, name: IFEO and Silent Process Exit, domain: host-persistence, evidence: "IFEO/SPE configuration, debugger/monitor process, target execution, registry transaction logs", specialist: false}
+  - {id: UC-015, name: Service failure actions, domain: host-persistence, evidence: "service failure configuration, command, service state/failures, backing files, change source", specialist: false}
+  - {id: UC-016, name: Scheduled tasks in unusual folders, domain: host-persistence, evidence: "task XML/files/registry, Security/TaskScheduler logs, principal/action, execution history", specialist: false}
+  - {id: UC-017, name: Orphaned task files or registry entries, domain: deleted-artifacts, evidence: "task files, TaskCache registry, transaction logs, USN/MFT, event records, cross-view differences", specialist: true}
+  - {id: UC-018, name: Transactional or deleted persistence artifacts, domain: deleted-artifacts, evidence: "registry transaction logs, USN, MFT/LogFile, VSS, memory, EDR delete telemetry", specialist: true}
+  - {id: UC-019, name: Alternate data streams, domain: file-system, evidence: "stream enumeration/hash/content under authority, Zone.Identifier, file-system timeline, process access", specialist: false}
+  - {id: UC-020, name: Reparse points and junction abuse, domain: file-system, evidence: "reparse metadata/targets, link creation telemetry, object ACL/owner, process/file operations", specialist: true}
+  - {id: UC-021, name: Named-pipe impersonation indicators, domain: IPC, evidence: "pipe create/connect, server/client process and token, logon/session, memory/handle evidence", specialist: true}
+  - {id: UC-022, name: RPC abuse, domain: IPC, evidence: "RPC endpoint/interface, client/server process, authentication, network, service-specific audit", specialist: true}
+  - {id: UC-023, name: BITS jobs, domain: transfer-execution, evidence: "BITS job database/API enumeration, BITS Operational log, owner, files/URLs, process/network", specialist: false}
+  - {id: UC-024, name: Delivery Optimization artifacts, domain: transfer-execution, evidence: "Delivery Optimization logs/cache/configuration, peers, content IDs, network/process context", specialist: true}
+  - {id: UC-025, name: WebDAV, domain: transfer-execution, evidence: "WebClient service, UNC/URL access, authentication, process, proxy/network, file artifacts", specialist: false}
+  - {id: UC-026, name: Windows Subsystem for Linux, domain: alternate-runtime, evidence: "distribution inventory/VHD, WSL logs/process/network, user context, interop execution, file timeline", specialist: true}
+  - {id: UC-027, name: Containers, domain: alternate-runtime, evidence: "runtime/daemon audit, images/layers, mounts, networks, secrets, host process, registry", specialist: true}
+  - {id: UC-028, name: Hyper-V, domain: virtualization, evidence: "Hyper-V logs/configuration, VM inventory, switches, checkpoints, disks, host identity/network", specialist: true}
+  - {id: UC-029, name: VHD and VHDX mounts, domain: virtualization, evidence: "mount events/state, disk IDs, file timeline, processes, contained file systems, owner", specialist: true}
+  - {id: UC-030, name: Shadow copies, domain: recovery-storage, evidence: "VSS inventory/metadata, creation/deletion, provider, snapshots, file history, backup activity", specialist: true}
+  - {id: UC-031, name: Windows Sandbox, domain: alternate-runtime, evidence: "configuration files, process tree, network, mapped folders, recent files, host telemetry", specialist: true}
+  - {id: UC-032, name: MSIX and AppX, domain: package-execution, evidence: "package registration, manifest, publisher/signature, install source, user scope, process/file events", specialist: false}
+  - {id: UC-033, name: ClickOnce, domain: package-execution, evidence: "deployment cache/manifest, publisher, URL, browser/process, user profile, file timeline", specialist: false}
+  - {id: UC-034, name: Visual Studio and VS Code extensions, domain: developer-tools, evidence: "extension inventory/source/signature, settings, process/network, update log, user/workspace scope", specialist: false}
+  - {id: UC-035, name: Browser native-messaging hosts, domain: browser, evidence: "native host manifests/registration, extension ID, backing binary, browser/process IPC, signer", specialist: false}
+  - {id: UC-036, name: Browser extensions, domain: browser, evidence: "profile/enterprise extension inventory, source, permissions, update URL, browser audit/network", specialist: false}
+  - {id: UC-037, name: Office add-ins, domain: office, evidence: "add-in registration/manifest, publisher, load behavior, documents, process/network, deployment baseline", specialist: false}
+  - {id: UC-038, name: Outlook rules and forms, domain: email, evidence: "mailbox audit/configuration, rule/form owner, client/session, messages, cloud/on-prem correlation", specialist: true}
+  - {id: UC-039, name: OneNote-delivered content, domain: office, evidence: "notebook/file origin, attachments/links, Mark-of-the-Web, process tree, email/browser source", specialist: false}
+  - {id: UC-040, name: Search protocol handlers, domain: host-persistence, evidence: "protocol handler registration, backing binary, search service activity, process loads, signer", specialist: true}
+  - {id: UC-041, name: Custom URI handlers, domain: host-persistence, evidence: "scheme registration, command/DDE configuration, browser/application invocation, backing file", specialist: false}
+  - {id: UC-042, name: File association changes, domain: host-persistence, evidence: "association/progid/command changes, per-user overrides, process invocation, registry transactions", specialist: false}
+  - {id: UC-043, name: Root-certificate and trust-store changes, domain: identity-trust, evidence: "machine/user/enterprise trust stores, certificate metadata, insertion source, policy, TLS/signature effects", specialist: true}
+  - {id: UC-044, name: Certificate-template changes, domain: identity-trust, evidence: "template attributes/ACLs, directory audit, actor/source, issuance after change, baseline", specialist: true}
+  - {id: UC-045, name: Rogue certificates, domain: identity-trust, evidence: "serial/thumbprint/issuer/subject/SAN/EKU, request/issuance, stores, private-key location, use", specialist: true}
+  - {id: UC-046, name: TPM and virtual smartcard considerations, domain: identity-trust, evidence: "device/TPM attestation and enrollment, certificate, policy, recovery, sign-in, hardware state", specialist: true}
+  - {id: UC-047, name: Entra device registration, domain: cloud-identity, evidence: "device registration/join audit, owner, credentials, compliance, sign-ins, source device", specialist: true}
+  - {id: UC-048, name: Federation trust changes, domain: cloud-identity, evidence: "federation configuration/certificates, audit, signing/decryption keys, source admin, sign-ins", specialist: true}
+  - {id: UC-049, name: Cloud application credentials, domain: cloud-identity, evidence: "app/service-principal credentials, owners, audit, consent, sign-ins, secret store, API use", specialist: true}
+  - {id: UC-050, name: Recovery-key access, domain: cloud-identity, evidence: "recovery key retrieval/audit, actor/session/device, target object, subsequent access", specialist: true}
+  - {id: UC-051, name: Remote-management appliances, domain: edge, evidence: "appliance config/firmware/admin audit, sessions, tunnels, certificates, flows, vendor cloud", specialist: true}
+  - {id: UC-052, name: Compromised network devices providing proxy access, domain: edge, evidence: "config/routing/NAT/VPN changes, admin logs, flows/packet evidence, firmware, credentials", specialist: true}
+  - {id: UC-053, name: IPv6 paths overlooked by IPv4 monitoring, domain: network, evidence: "interfaces/routes/neighbors/DNS, firewall/flow/packet, endpoint process, VPN/virtual networks", specialist: true}
+  - {id: UC-054, name: DoH DoT QUIC WebSocket and HTTP2 behavior, domain: network, evidence: "endpoint process, resolver/browser policy, TLS/flow/proxy, SNI/ALPN where lawful, destination", specialist: true}
+  - {id: UC-055, name: Alternate egress interfaces, domain: network, evidence: "interface/routing inventory, WLAN/VPN/virtual adapters, process connections, network profiles", specialist: true}
+  - {id: UC-056, name: Cellular and Bluetooth exfiltration, domain: physical-radio, evidence: "device/radio inventory, pairing/session logs, interface/routes, DLP/device control, physical custody", specialist: true}
+  - {id: UC-057, name: BMC iLO iDRAC and out-of-band management, domain: edge, evidence: "BMC audit/config/firmware/users/certs, console/media, network, host/BMC time, vendor records", specialist: true}
+  - {id: UC-058, name: Firmware and UEFI persistence, domain: firmware, evidence: "secure-boot/TPM attestation, firmware versions/signatures, boot variables, vendor acquisition, hardware state", specialist: true}
+  - {id: UC-059, name: Malicious or compromised drivers, domain: kernel, evidence: "driver inventory/load, signer/certificate/hash, service config, memory/kernel telemetry, block-policy audit", specialist: true}
+  - {id: UC-060, name: BYOVD, domain: kernel, evidence: "vulnerable signed driver file/load, creating process, device objects, kernel effects, blocklist/audit state", specialist: true}
+  - {id: UC-061, name: Security-tool impersonation, domain: defense-impairment, evidence: "binary/service identity, signer, path, UI/process, network/certificate, vendor console comparison", specialist: false}
+  - {id: UC-062, name: Signed malware, domain: software-trust, evidence: "signature chain/timestamp/revocation, hash, behavior, distribution, certificate provenance", specialist: true}
+  - {id: UC-063, name: Stolen code-signing certificates, domain: software-trust, evidence: "certificate issuance/key custody, signed samples, timestamp, revocation, build/signing audit", specialist: true}
+  - {id: UC-064, name: Supply-chain updates, domain: software-trust, evidence: "package/update provenance, signatures, SBOM, build/deployment logs, fleet version/behavior", specialist: true}
+  - {id: UC-065, name: Compromised software deployment systems, domain: control-plane, evidence: "packages/scripts/jobs/admin audit, signing, repositories, agents, target scope, credentials", specialist: true}
+  - {id: UC-066, name: Backup-software compromise, domain: control-plane, evidence: "backup admin/audit, jobs/agents, repositories, exports, retention, credentials/keys, restore tests", specialist: true}
+  - {id: UC-067, name: Identity-provider compromise, domain: control-plane, evidence: "IdP config/keys/connectors, admin audit, tokens/sign-ins, federation, recovery accounts", specialist: true}
+  - {id: UC-068, name: Help-desk compromise, domain: social-control-plane, evidence: "ticket/call/admin audit, resets/recovery/MFA changes, agent identity/device, recordings under authority", specialist: true}
+  - {id: UC-069, name: Long-dwell operational security, domain: nation-state, evidence: "long-retention cross-source timeline, sparse sessions, cleanup, valid credentials, behavior baselines", specialist: true}
+  - {id: UC-070, name: Legitimate administrative work hours, domain: nation-state, evidence: "user/peer/admin baseline, source/device/session, task/change correlation, behavior sequence", specialist: false}
+  - {id: UC-071, name: Local language and naming conventions, domain: nation-state, evidence: "object/process/account naming plus independent activity evidence; never attribution alone", specialist: false}
+  - {id: UC-072, name: Cleanup after each session, domain: nation-state, evidence: "gaps, deletes, journal/transaction/central logs, short-lived files/processes, cloud audit", specialist: true}
+  - {id: UC-073, name: Avoidance of malware, domain: nation-state, evidence: "valid identity, built-in/admin tool behavior, remote services, network/cloud actions, baselines", specialist: false}
+  - {id: UC-074, name: Existing tunnels or RMM products, domain: nation-state, evidence: "approved inventory, tenant/operator/session audit, process/service, destinations, file/script actions", specialist: true}
+  - {id: UC-075, name: Dormant persistence used periodically, domain: nation-state, evidence: "long-window recurrence, boot/logon/control-plane inventories, trigger conditions, identity/token/certificate use", specialist: true}
+  - {id: UC-076, name: Sparse activity designed to evade volume rules, domain: nation-state, evidence: "sequence/relationship analytics over long windows, rarity, cumulative behavior, gaps", specialist: true}

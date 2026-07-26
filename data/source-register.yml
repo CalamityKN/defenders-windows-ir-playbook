@@ -272,3 +272,42 @@ sources:
     supersedes: null
     review_due: 2027-01-26
     notes: "Containment choices may reveal the investigation and should be coordinated."
+  - id: microsoft-autoruns-14-3
+    title: "Autoruns v14.3"
+    publisher: Microsoft Sysinternals
+    url: https://learn.microsoft.com/en-us/sysinternals/downloads/autoruns
+    publication_date: 2026-06-17
+    last_updated: 2026-06-17
+    accessed_date: 2026-07-26
+    source_type: vendor-documentation
+    authority_level: primary
+    applies_to: [windows, autostart, persistence, sysinternals]
+    supersedes: microsoft-autoruns-14-2
+    review_due: 2026-12-17
+    notes: "Collection/enumeration utility; disabling or deleting entries changes state."
+  - id: microsoft-wmi-permanent-events
+    title: "Receiving a WMI Event"
+    publisher: Microsoft
+    url: https://learn.microsoft.com/en-us/windows/win32/wmisdk/receiving-a-wmi-event
+    publication_date: null
+    last_updated: 2021-01-07
+    accessed_date: 2026-07-26
+    source_type: vendor-documentation
+    authority_level: primary
+    applies_to: [windows, WMI, permanent-event-consumer]
+    supersedes: null
+    review_due: 2027-01-26
+    notes: "Permanent consumers survive reboot while WMI is available; repository evidence needs careful handling."
+  - id: microsoft-driver-block-rules
+    title: "Microsoft recommended driver block rules"
+    publisher: Microsoft
+    url: https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/design/microsoft-recommended-driver-block-rules
+    publication_date: null
+    last_updated: 2026-05-20
+    accessed_date: 2026-07-26
+    source_type: vendor-documentation
+    authority_level: primary
+    applies_to: [windows, drivers, application-control, BYOVD]
+    supersedes: null
+    review_due: 2026-11-20
+    notes: "Driver blocking can cause outages; test in audit mode before enforcement."
