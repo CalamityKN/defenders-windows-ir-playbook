@@ -1,6 +1,6 @@
 site_name: Defender's Windows Incident Response Playbook
 site_description: Evidence-driven Windows incident response field manual
-repo_url: https://github.com/OWNER/defenders-windows-ir-playbook
+repo_url: https://github.com/CalamityKN/defenders-windows-ir-playbook
 edit_uri: edit/main/docs/
 theme:
   name: material

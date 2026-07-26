@@ -44,6 +44,7 @@ All notable changes follow Keep a Changelog principles.
 - Offline internal-link/anchor validator and registered-source URL review tool.
 - Optional pinned MkDocs single-PDF workflow; native rendering dependencies and manual
   accessibility review are explicitly documented release gates.
+- Publication metadata for `CalamityKN/defenders-windows-ir-playbook`.
 
 ### Changed
 

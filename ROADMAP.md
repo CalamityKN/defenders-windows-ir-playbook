@@ -81,7 +81,8 @@ Last updated: 2026-07-26
 - [ ] Execute cross-version/product exercises and attach reviewed result records
 - [ ] Render PDF on a runner with required GObject/Pango libraries and complete visual/
       accessibility review
-- [ ] Replace repository `OWNER` placeholders after publication target is known
+- [x] Configure repository metadata for `CalamityKN/defenders-windows-ir-playbook`
+- [ ] Enable GitHub Pages after the first successful workflow run
 
 ## Unresolved research
 

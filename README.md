@@ -1,6 +1,6 @@
 # Defender's Windows Incident Response Playbook
 
-[![Docs](https://github.com/OWNER/defenders-windows-ir-playbook/actions/workflows/docs.yml/badge.svg)](https://github.com/OWNER/defenders-windows-ir-playbook/actions/workflows/docs.yml)
+[![Docs](https://github.com/CalamityKN/defenders-windows-ir-playbook/actions/workflows/docs.yml/badge.svg)](https://github.com/CalamityKN/defenders-windows-ir-playbook/actions/workflows/docs.yml)
 
 An evidence-driven, vendor-neutral field manual for investigating sophisticated
 Windows, Active Directory, identity, and cloud intrusions.

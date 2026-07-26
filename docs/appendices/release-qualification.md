@@ -42,7 +42,6 @@ The HTML/Markdown site remains canonical.
 
 ## Publication blockers
 
-- Replace `OWNER` repository placeholders once the GitHub organization/repository is known.
 - Enable GitHub Pages and required workflow permissions on the publication repository.
 - Complete external-link review and investigate transient failures rather than deleting sources.
 - Attach lab evidence for any content promoted from `draft` to `stable`.
@@ -60,7 +59,7 @@ The HTML/Markdown site remains canonical.
 | ATT&CK mappings | empty by design | mappings validated or explicit gap accepted |
 | Product/cross-version labs | not attached | evidence records reviewed |
 | PDF rendering/accessibility | optional environment | manual review if published |
-| GitHub owner/pages | unknown | configured by publisher |
+| GitHub owner/pages | `CalamityKN/defenders-windows-ir-playbook`; Pages pending | configured by publisher |
 
 ## Current local run
 
