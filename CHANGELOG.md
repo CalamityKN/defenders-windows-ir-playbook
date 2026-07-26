@@ -15,6 +15,12 @@ All notable changes follow Keep a Changelog principles.
 - Printable host, domain-controller, identity, evidence, and recovery cards.
 - Eight additional verified Windows Security event records.
 - Generated telemetry, source-age, ATT&CK, and checklist coverage reports.
+- Comprehensive exfiltration investigation program with behavioral baselines, sequence
+  analytics, evidence-backed confidence levels, and coordinated containment guidance.
+- Twenty structured exfiltration detection scenarios spanning endpoint, identity, cloud,
+  email, removable media, remote sessions, backups, DNS, and low-and-slow transfer.
+- Bounded Defender XDR KQL and Splunk SPL examples and a test-status Sigma building block.
+- Safe synthetic file-read, archive, and internal-transfer validation exercise.
 
 ### Changed
 

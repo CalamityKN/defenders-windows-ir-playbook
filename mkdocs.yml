@@ -54,6 +54,11 @@ nav:
       - Active Directory: investigation/active-directory.md
   - Evidence: evidence/handling.md
   - Forensic artifacts: evidence/artifact-guide.md
+  - Exfiltration:
+      - Investigation program: exfiltration/investigation-program.md
+      - Detection engineering: exfiltration/detection-engineering.md
+      - Validation exercise: exercises/synthetic-exfiltration.md
+      - Field card: quick-start/exfiltration-card.md
   - Telemetry: telemetry/event-catalog.md
   - Containment: containment/decision-framework.md
   - Eradication: eradication/eradication.md

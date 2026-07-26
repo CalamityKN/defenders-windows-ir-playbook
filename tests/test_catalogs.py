@@ -36,3 +36,29 @@ def test_artifact_ids_are_unique():
     data = yaml.safe_load((ROOT / "data/artifact-catalog.yml").read_text(encoding="utf-8"))
     ids = [artifact["id"] for artifact in data["artifacts"]]
     assert len(ids) == len(set(ids))
+
+
+def test_exfiltration_catalog_has_all_twenty_complete_scenarios():
+    data = yaml.safe_load((ROOT / "data/exfiltration-detections.yml").read_text(encoding="utf-8"))
+    detections = data["detections"]
+    assert len(detections) == 20
+    assert [item["id"] for item in detections] == [f"EXF-{number:03d}" for number in range(1, 21)]
+    required = {
+        "id", "name", "data", "fields", "window", "logic", "output",
+        "tune", "false_positives", "validation", "severity",
+    }
+    for detection in detections:
+        assert required <= detection.keys()
+
+
+def test_sigma_rule_has_required_quality_fields():
+    rule = yaml.safe_load(
+        (ROOT / "detections/sigma/archive-utility-process.yml").read_text(encoding="utf-8")
+    )
+    required = {
+        "title", "id", "status", "description", "references", "logsource",
+        "detection", "falsepositives", "level", "tags",
+    }
+    assert required <= rule.keys()
+    assert rule["status"] in {"experimental", "test", "stable", "deprecated", "unsupported"}
+    assert rule["level"] in {"informational", "low", "medium", "high", "critical"}

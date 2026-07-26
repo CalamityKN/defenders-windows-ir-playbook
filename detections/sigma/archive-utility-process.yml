@@ -1,0 +1,27 @@
+title: Archive Utility Process Creation for Exfiltration Correlation
+id: 9b6bc186-6e69-4d7e-9b1b-05a8a487ef90
+status: test
+description: >
+  Observes selected archive utility process creation as a low-specificity building block.
+  Correlate with unusual file reads, archive output, and outbound transfer.
+references:
+  - https://sigmahq.io/sigma-specification/
+author: Defender's Windows IR Playbook contributors
+date: 2026-07-26
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_image:
+    Image|endswith:
+      - '\7z.exe'
+      - '\7za.exe'
+      - '\rar.exe'
+      - '\winrar.exe'
+      - '\tar.exe'
+  condition: selection_image
+falsepositives:
+  - Approved software packaging, backup, release, support-bundle, and user archival activity
+level: low
+tags: []
+

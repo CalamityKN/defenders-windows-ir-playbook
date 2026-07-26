@@ -155,3 +155,55 @@ sources:
     supersedes: null
     review_due: 2027-01-26
     notes: "Field availability depends on Windows Server version and updates."
+  - id: microsoft-defender-xdr-schema
+    title: "Data tables in the Microsoft Defender XDR advanced hunting schema"
+    publisher: Microsoft
+    url: https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-schema-tables
+    publication_date: null
+    last_updated: 2026-06-20
+    accessed_date: 2026-07-26
+    source_type: vendor-documentation
+    authority_level: primary
+    applies_to: [defender-xdr, advanced-hunting, endpoint, cloud]
+    supersedes: null
+    review_due: 2026-10-26
+    notes: "Use the in-product schema reference to verify ActionType values and tenant availability."
+  - id: microsoft-device-file-events
+    title: "DeviceFileEvents table in the advanced hunting schema"
+    publisher: Microsoft
+    url: https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicefileevents-table
+    publication_date: null
+    last_updated: 2026-06-20
+    accessed_date: 2026-07-26
+    source_type: vendor-documentation
+    authority_level: primary
+    applies_to: [defender-xdr, file-events]
+    supersedes: null
+    review_due: 2026-10-26
+    notes: "File visibility requires Microsoft Defender for Endpoint and depends on sensor coverage."
+  - id: splunk-statistical-functions
+    title: "Statistical and charting functions"
+    publisher: Splunk
+    url: https://help.splunk.com/en/splunk-cloud-platform/search/search-reference/10.0.2503/statistical-and-charting-functions
+    publication_date: null
+    last_updated: 2026-03-01
+    accessed_date: 2026-07-26
+    source_type: vendor-documentation
+    authority_level: primary
+    applies_to: [splunk, SPL, behavioral-analytics]
+    supersedes: null
+    review_due: 2027-01-26
+    notes: "Field names and sourcetypes are deployment-specific."
+  - id: sigma-specification
+    title: "Sigma Specification"
+    publisher: SigmaHQ
+    url: https://sigmahq.io/sigma-specification/
+    publication_date: null
+    last_updated: 2026-07-22
+    accessed_date: 2026-07-26
+    source_type: project-specification
+    authority_level: primary
+    applies_to: [sigma, detection-as-code]
+    supersedes: null
+    review_due: 2027-01-26
+    notes: "Backend mappings and field availability must be tested locally."

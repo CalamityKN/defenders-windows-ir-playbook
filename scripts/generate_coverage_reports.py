@@ -29,13 +29,15 @@ for page in sorted(ROOT.joinpath("docs").rglob("*.md")):
     sources_used.update(meta.get("sources", []))
 
 events = yaml.safe_load((ROOT / "data/event-id-catalog.yml").read_text(encoding="utf-8"))["events"]
+exfil = yaml.safe_load((ROOT / "data/exfiltration-detections.yml").read_text(encoding="utf-8"))["detections"]
 providers = collections.Counter(event["provider"] for event in events)
 source_register = yaml.safe_load((ROOT / "data/source-register.yml").read_text(encoding="utf-8"))["sources"]
 today = dt.date.today()
 
 (REPORTS / "telemetry-coverage.md").write_text(
     "# Telemetry coverage\n\n"
-    + f"Pages: {len(pages)}; verified event records: {len(events)}.\n\n"
+    + f"Pages: {len(pages)}; verified event records: {len(events)}; "
+      f"exfiltration scenarios: {len(exfil)}.\n\n"
     + "## Page metadata\n\n"
     + "\n".join(f"- `{name}`: {count} page(s)" for name, count in sorted(telemetry.items()))
     + "\n\n## Event providers\n\n"

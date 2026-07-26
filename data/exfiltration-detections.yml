@@ -1,0 +1,228 @@
+schema_version: 1
+common_requirements:
+  evidence_statement: required
+  bounded_time_window: required
+  baseline_minimum: "30 representative days when available; document exceptions"
+  mapping_policy: "ATT&CK IDs must validate against the pinned official STIX bundle."
+detections:
+  - id: EXF-001
+    name: Individual and peer upload-volume anomaly
+    data: [identity, reliable-outbound-bytes, peer-group, business-calendar]
+    fields: [timestamp, principal_id, source_device, bytes_out, destination, peer_group]
+    window: "1 day detection; 30–90 day reference"
+    logic: "Compare daily reliable outbound bytes with individual and peer empirical distributions."
+    output: "Principal/day with raw volume and both reference distributions."
+    tune: "Require sample size; label migrations, backups, releases, and role changes."
+    false_positives: [approved-bulk-transfer, new-role, accounting-change]
+    validation: "Synthetic cohort with one approved test principal exceeding both percentiles."
+    severity: "Medium until collection/transfer sequence or sensitive data is corroborated."
+  - id: EXF-002
+    name: Process connecting to a host-new destination
+    data: [endpoint-network, process, destination-prevalence]
+    fields: [timestamp, device_id, process_id, image, signer, destination]
+    window: "24 hours detection; 30 days reference"
+    logic: "Find device/destination pairs absent from the reference, grouped by initiating process."
+    output: "First/last time, connection count, process, signer, destination."
+    tune: "Handle CDNs and new software; retain first-use evidence."
+    false_positives: [new-SaaS, update, travel]
+    validation: "Approved test process contacts an internal destination absent from the reference."
+    severity: "Low alone; raise with staging, volume, or sensitive-data evidence."
+  - id: EXF-003
+    name: Archive creation followed by outbound transfer
+    data: [process, file-create, endpoint-network, proxy]
+    fields: [device_id, user_id, process_id, file_path, file_size, destination, timestamp]
+    window: "Archive then transfer within 60 minutes; tune locally."
+    logic: "Correlate archive creation with same-session/process-tree outbound activity."
+    output: "Sequence with archive metadata, process ancestry, destination, and timing."
+    tune: "Allow approved packaging, backup, release, and support workflows."
+    false_positives: [software-build, backup, support-bundle]
+    validation: "Archive synthetic files and send to approved internal test service."
+    severity: "High only when authorization, destination, and data context corroborate."
+  - id: EXF-004
+    name: High-volume reads followed by cloud upload
+    data: [file-access, endpoint-process, cloud-audit, proxy]
+    fields: [principal_id, object_id, classification, read_count, bytes_read, cloud_service, bytes_out]
+    window: "Reads and upload within 4 hours."
+    logic: "Correlate unusual object reads with upload by the same identity/device/session."
+    output: "Read cohort, classification, upload operation, destination tenant."
+    tune: "Model indexing, backup, analytics, and sync clients separately."
+    false_positives: [approved-sync, eDiscovery, migration]
+    validation: "Read generated files and upload them to an approved internal tenant."
+    severity: "High with sensitive objects and unauthorized destination."
+  - id: EXF-005
+    name: Low-and-slow recurring transfer
+    data: [flow-or-proxy, identity, destination-prevalence]
+    fields: [timestamp, principal_id, source_device, destination, bytes_out]
+    window: "7–30 day recurrence with hourly/daily bins."
+    logic: "Detect small recurring transfers whose cumulative volume or periodicity is unusual."
+    output: "Cumulative bytes, active bins, periodicity, baseline comparison."
+    tune: "Separate telemetry agents, backups, keepalives, and scheduled integrations."
+    false_positives: [monitoring-agent, approved-integration]
+    validation: "Send small synthetic payloads to an internal endpoint on a documented schedule."
+    severity: "Medium; raise with rare destination or data-access sequence."
+  - id: EXF-006
+    name: DNS tunneling indicators
+    data: [DNS-query, resolver, endpoint-process]
+    fields: [timestamp, device_id, process_id, query, response_code, query_type]
+    window: "15 minutes plus 30-day domain reference."
+    logic: "Combine long/high-entropy labels, query volume, rare domains, type mix, and process context."
+    output: "Domain/device/process statistics and representative queries."
+    tune: "Allow CDNs, security products, DKIM, telemetry, and service discovery."
+    false_positives: [security-product, CDN, legitimate-encoded-label]
+    validation: "Use benign controlled subdomains with generated non-sensitive labels; do not tunnel data."
+    severity: "Medium until bidirectional encoding or payload evidence is confirmed."
+  - id: EXF-007
+    name: Synchronization or rclone-like behavior
+    data: [process, file-access, network, software-inventory]
+    fields: [image, original_filename, signer, command_line, user_id, destination, bytes_out]
+    window: "Process lifetime and preceding 4 hours."
+    logic: "Identify approved or unapproved sync tooling combined with unusual reads/destinations."
+    output: "Tool identity, provenance, command context, data sequence, destination."
+    tune: "Maintain approved-tool, path, account, and destination inventory."
+    false_positives: [approved-backup, cloud-sync, migration]
+    validation: "Approved sync tool transfers generated files to an internal test repository."
+    severity: "High only with unauthorized context and corroborated data."
+  - id: EXF-008
+    name: Approved cloud service used anomalously
+    data: [proxy, cloud-audit, DLP, identity]
+    fields: [principal_id, app_id, tenant_id, operation, object, bytes, sharing_target]
+    window: "1 day with 30–90 day baseline."
+    logic: "Detect unusual volume, tenant, sharing target, object class, or client in an approved service."
+    output: "Identity/service/tenant/object behavior versus baseline."
+    tune: "Model business units and sanctioned external collaborations."
+    false_positives: [new-project, customer-delivery]
+    validation: "Use a dedicated approved test tenant and synthetic files."
+    severity: "Medium to high based on data class and recipient."
+  - id: EXF-009
+    name: Service-account data access followed by egress
+    data: [identity, file-or-database-audit, process, network]
+    fields: [service_account, host, session_id, object, process, destination, bytes_out]
+    window: "4 hours."
+    logic: "Correlate interactive or anomalous service-account reads with host egress."
+    output: "Account/session/process/object/destination sequence."
+    tune: "Inventory scheduled integrations and expected destinations."
+    false_positives: [ETL, backup, reporting]
+    validation: "Dedicated test service account processes synthetic data to an internal sink."
+    severity: "High when interactivity or destination violates the service definition."
+  - id: EXF-010
+    name: Server-originated browser or command-line upload
+    data: [process, network, asset-role]
+    fields: [host_role, image, command_line, user_id, destination, bytes_out]
+    window: "1 hour."
+    logic: "Find browser/transfer-client egress from server roles where behavior is rare."
+    output: "Server, process ancestry, user/session, destination, volume."
+    tune: "Allow documented administration and package retrieval separately from upload."
+    false_positives: [support-upload, admin-download]
+    validation: "Test server sends a synthetic file to an approved internal endpoint."
+    severity: "Medium; raise with sensitive reads or rare destination."
+  - id: EXF-011
+    name: New OAuth application accessing and transferring data
+    data: [Entra-audit, sign-in, OAuth-inventory, cloud-app-audit]
+    fields: [app_id, service_principal_id, credential_id, consent, permissions, objects, tenant]
+    window: "Creation/consent then access within 7 days."
+    logic: "Correlate new app/credential/consent with sensitive API access and export-like volume."
+    output: "Actor, app, permissions, credential, objects, destinations."
+    tune: "Join approved app onboarding and publisher verification."
+    false_positives: [approved-integration]
+    validation: "Lab tenant app with least privilege accesses synthetic objects."
+    severity: "High for broad permissions or unapproved cross-tenant access."
+  - id: EXF-012
+    name: External sharing link followed by bulk access
+    data: [SharePoint-or-cloud-audit, identity, DLP]
+    fields: [actor, object_id, link_id, scope, recipient, client_ip, access_count]
+    window: "Link creation then access within 7 days."
+    logic: "Correlate external/anonymous link creation with unusual retrieval."
+    output: "Creator, link scope, objects, recipients, retrieval evidence."
+    tune: "Model approved customer/partner sharing."
+    false_positives: [approved-collaboration]
+    validation: "Lab tenant shares generated files to a controlled test identity."
+    severity: "High when data is sensitive or recipient unauthorized."
+  - id: EXF-013
+    name: Cross-tenant transfer
+    data: [cloud-audit, identity, tenant-inventory]
+    fields: [source_tenant, destination_tenant, principal_id, app_id, object_id, bytes]
+    window: "1 day with 90-day tenant prevalence."
+    logic: "Detect transfer or sharing to a tenant absent from approved relationships."
+    output: "Source/destination tenants, actor/app, objects, volume."
+    tune: "Maintain merger, partner, and customer tenant registry."
+    false_positives: [new-approved-partner]
+    validation: "Controlled lab tenants exchange synthetic files."
+    severity: "High when tenant is unapproved and data access corroborates."
+  - id: EXF-014
+    name: Mailbox forwarding or inbox-rule exfiltration
+    data: [Exchange-audit, sign-in, message-trace]
+    fields: [mailbox, actor, rule_id, forwarding_address, client_ip, messages]
+    window: "Rule change plus subsequent mail flow within 7 days."
+    logic: "Correlate new/changed external forwarding with access and delivered messages."
+    output: "Rule, actor/session, destination, message counts and classifications."
+    tune: "Inventory approved forwarding and shared mailbox automation."
+    false_positives: [approved-ticketing, migration]
+    validation: "Test mailbox forwards synthetic mail to a controlled internal test address."
+    severity: "High for unapproved external destinations."
+  - id: EXF-015
+    name: Removable-media collection
+    data: [device-control, USB, file-access, endpoint]
+    fields: [device_id, user_id, media_serial, mount_time, file_path, bytes_written]
+    window: "Mount through unmount plus 1 hour."
+    logic: "Correlate removable-media attachment with unusual writes and sensitive reads."
+    output: "User/device/media/files/volume and control result."
+    tune: "Allow approved encrypted media and operational workflows."
+    false_positives: [approved-field-work, imaging]
+    validation: "Approved test media receives generated non-sensitive files."
+    severity: "High when policy violation and sensitive objects corroborate."
+  - id: EXF-016
+    name: RDP clipboard or redirected-drive transfer
+    data: [RDP, endpoint-file, session, device-control]
+    fields: [session_id, source_client, target_host, redirection_type, file_path, bytes]
+    window: "RDP session duration."
+    logic: "Associate redirected resource activity and file operations with the RDP session."
+    output: "Session, endpoints, user, redirection mode, file evidence."
+    tune: "Account for help desk and approved VDI workflows."
+    false_positives: [approved-support, VDI-file-transfer]
+    validation: "Controlled RDP lab copies synthetic files with redirection explicitly approved."
+    severity: "Medium to high based on data and destination ownership."
+  - id: EXF-017
+    name: Archive splitting
+    data: [process, file-create, file-metadata]
+    fields: [device_id, user_id, parent_process, file_path, size, creation_time]
+    window: "60 minutes."
+    logic: "Detect many similarly named fixed-size archive parts created by one process tree."
+    output: "Part family, count, sizes, process ancestry, subsequent transfer."
+    tune: "Allow software distribution, backup, and release packaging."
+    false_positives: [release-build, backup]
+    validation: "Split an archive of generated files using an approved lab tool."
+    severity: "Low alone; high when followed by unauthorized transfer."
+  - id: EXF-018
+    name: Data staging on a remote share
+    data: [SMB, file-access, authentication, endpoint-process]
+    fields: [source_host, destination_host, share, user_id, file_path, bytes, process]
+    window: "4 hours."
+    logic: "Correlate unusual source reads with writes to a rare share or peer."
+    output: "Source/destination/share/files/user/process sequence."
+    tune: "Inventory deployment, backup, collaboration, and profile shares."
+    false_positives: [approved-migration, backup]
+    validation: "Copy generated files to a dedicated internal lab share."
+    severity: "Medium; raise with onward transfer or sensitive objects."
+  - id: EXF-019
+    name: Collection from backup systems
+    data: [backup-audit, identity, endpoint, network]
+    fields: [principal_id, repository, restore_or_export, object_set, destination, bytes]
+    window: "1 day with 90-day baseline."
+    logic: "Detect unusual export, restore, mount, or bulk read followed by destination access."
+    output: "Actor/session, backup objects, action, target, network sequence."
+    tune: "Model restores, audits, replication, and recovery tests."
+    false_positives: [approved-restore-test, disaster-recovery]
+    validation: "Export synthetic backup data within a dedicated lab repository."
+    severity: "High for unapproved access or external destination."
+  - id: EXF-020
+    name: Transfer blended into expected high-volume window
+    data: [proxy-or-flow, business-calendar, destination, identity, data-access]
+    fields: [principal_id, device_id, destination, bytes_out, window_label, objects]
+    window: "Known backup/release/close windows plus 30–90 day reference."
+    logic: "Compare destination, principal, object, and timing composition within normally high-volume periods."
+    output: "Composition anomalies even when total volume is expected."
+    tune: "Model each business window and approved destination set separately."
+    false_positives: [new-backup-target, release-change]
+    validation: "Inject labeled synthetic events with a new destination inside a high-volume test window."
+    severity: "Medium; raise with unauthorized object or destination evidence."
+

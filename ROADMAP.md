@@ -17,6 +17,10 @@ Last updated: 2026-07-26
 - [x] Phase 3 authentication, persistence, network, and Active Directory investigation guides
 - [x] Forensic artifact-family guide and expanded source-backed event catalog
 - [x] Generated telemetry, ATT&CK, checklist, validation, and source-age reports
+- [x] Phase 4 exfiltration investigation, baseline, sequence, and confidence program
+- [x] Twenty structured exfiltration detection scenarios with tuning and safe validation
+- [x] Bounded SPL and Defender XDR KQL examples plus a Sigma correlation building block
+- [x] Safe synthetic read/archive/internal-transfer exercise and printable field card
 
 ## Phase 2 remaining
 
@@ -34,9 +38,13 @@ Last updated: 2026-07-26
 
 ## Phase 4: data theft and exfiltration
 
-- [ ] Baseline program, sequence analytics, confidence model
-- [ ] Tested SPL, KQL, Sigma examples for all 20 required scenarios
-- [ ] Synthetic-data exercises
+- [x] Baseline program, sequence analytics, confidence model
+- [x] Twenty vendor-neutral scenario definitions with data, fields, windows, tuning,
+      false positives, validation, and severity rationale
+- [x] Representative bounded SPL, KQL, and Sigma examples with explicit assumptions
+- [x] Synthetic-data exercise
+- [ ] Execute backend-specific tests across representative Splunk, Defender XDR, Sentinel,
+      Elastic, and Sigma conversion environments (Phase 7 release qualification)
 
 ## Phase 5: threat playbooks
 
