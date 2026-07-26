@@ -2,6 +2,8 @@ extends: default
 rules:
   line-length: disable
   document-start: disable
+  empty-lines:
+    max-end: 1
   truthy:
     allowed-values: ["true", "false"]
-
+    check-keys: false
