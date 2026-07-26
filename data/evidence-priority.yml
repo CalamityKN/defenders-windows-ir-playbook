@@ -1,0 +1,14 @@
+priorities:
+  - tier: 1
+    name: volatile
+    examples: [memory, active-connections, processes, sessions, open-handles, system-time]
+    note: "Collect when justified before shutdown or reboot; acquisition itself changes state."
+  - tier: 2
+    name: short-retention
+    examples: [EDR-live-data, event-channels, cloud-audit, VPN, DNS, DHCP, proxy]
+    note: "Preserve centrally before rollover or provider retention expires."
+  - tier: 3
+    name: durable
+    examples: [disk-image, backups, configuration-export, case-records]
+    note: "Hash, restrict access, and preserve originals."
+

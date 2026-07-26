@@ -1,0 +1,17 @@
+type: object
+required: [title, description, status, audience, platforms, telemetry, attack_tactics, attack_techniques, nist_csf, last_reviewed, review_due, authors, sources]
+properties:
+  title: {type: string, minLength: 1}
+  description: {type: string, minLength: 1}
+  status: {enum: [draft, review, stable, deprecated]}
+  audience: {type: array}
+  platforms: {type: array}
+  telemetry: {type: array}
+  attack_tactics: {type: array}
+  attack_techniques: {type: array}
+  nist_csf: {type: array}
+  last_reviewed: {type: string}
+  review_due: {type: string}
+  authors: {type: array}
+  sources: {type: array}
+

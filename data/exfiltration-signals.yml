@@ -1,0 +1,16 @@
+confidence_levels:
+  - name: Benign
+    requirement: "Authorized purpose corroborated by owner, destination, content class, and baseline."
+  - name: Needs review
+    requirement: "Anomaly exists but intent and business context are unresolved."
+  - name: Suspicious
+    requirement: "Multiple anomalous observations form a plausible collection or transfer sequence."
+  - name: High confidence
+    requirement: "Corroborated unauthorized collection or transfer behavior with limited benign alternatives."
+  - name: Confirmed
+    requirement: "Direct evidence establishes unauthorized data transfer or recipient possession."
+rules:
+  - "Every score requires a written evidence explanation and competing benign explanation."
+  - "Volume alone does not establish exfiltration."
+  - "Missing DLP or network alerts do not establish absence."
+

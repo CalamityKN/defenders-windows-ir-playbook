@@ -1,0 +1,17 @@
+checklists:
+  rapid:
+    - Preserve alert and establish UTC incident record.
+    - Determine active, destructive, safety, and crown-jewel risk.
+    - Protect investigation identities and communications.
+    - Preserve volatile and short-retention evidence.
+    - Decide containment using documented evidence and impact.
+  standard:
+    - Build identity, host, network, application, cloud, data, and time scope.
+    - Correlate independent evidence and document alternatives.
+    - Inventory credentials, tokens, certificates, secrets, and sessions at risk.
+    - Record confidence, gaps, decisions, owners, and deadlines.
+  deep:
+    - Hunt for sparse valid-credential activity and dormant persistence.
+    - Review shared administrative, authentication, deployment, and trust relationships.
+    - Prepare coordinated eviction and re-entry monitoring.
+

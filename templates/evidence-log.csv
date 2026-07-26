@@ -1,0 +1,2 @@
+evidence_id,incident_id,source_entity,description,collector,tool_version,collection_start_utc,collection_end_utc,original_time_zone,hash_algorithm,hash_value,storage_location,transfer_history,access_restrictions,notes
+

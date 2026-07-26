@@ -1,0 +1,5 @@
+mkdocs-material==9.6.16
+PyYAML==6.0.2
+jsonschema==4.25.0
+requests==2.32.4
+

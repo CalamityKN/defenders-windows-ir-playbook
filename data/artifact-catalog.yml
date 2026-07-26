@@ -1,0 +1,26 @@
+artifacts:
+  - id: windows-event-logs
+    purpose: "Reconstruct configured operating-system and application activity."
+    location: "%SystemRoot%\\System32\\winevt\\Logs\\"
+    collection_method: "Export targeted channels with wevtutil or acquire files from a forensic image."
+    required_privileges: "Administrator for many channels and live export."
+    volatility: medium
+    retention: "Channel-size and overwrite-policy dependent."
+    evidence_value: "Timestamped provider records with configuration-dependent context."
+    common_pitfalls: "Assuming defaults, confusing local time display with stored time, or treating a missing event as proof."
+    anti_forensic_considerations: "Clearing, disabled policy, selective deletion, forwarding failure, and clock manipulation."
+    correlation_partners: [EDR, WEF, identity-logs, network-logs, file-system]
+    applicable_windows_versions: [windows-10, windows-11, supported-windows-server]
+  - id: ntfs-usn-journal
+    purpose: "Identify recent file-system change records on NTFS volumes."
+    location: "$Extend\\$UsnJrnl"
+    collection_method: "Acquire the volume or collect with a validated forensic tool."
+    required_privileges: administrator
+    volatility: high
+    retention: "Circular and volume/activity dependent."
+    evidence_value: "Supports file create/delete/rename timeline hypotheses."
+    common_pitfalls: "A journal record is not proof that a file executed or that a user caused the change."
+    anti_forensic_considerations: "Journal wrap, deletion, volume recreation, and timestamp manipulation."
+    correlation_partners: [$MFT, $LogFile, EDR, Prefetch, Amcache]
+    applicable_windows_versions: [ntfs-supported-windows]
+

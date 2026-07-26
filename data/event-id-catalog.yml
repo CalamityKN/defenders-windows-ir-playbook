@@ -1,0 +1,47 @@
+events:
+  - provider: Microsoft-Windows-Security-Auditing
+    channel: Security
+    event_id: 4688
+    event_name: A new process has been created
+    windows_versions: [windows-10, windows-11, windows-server-2016-plus]
+    required_audit_policy: Audit Process Creation
+    required_configuration: "Enable Include command line in process creation events for command line."
+    important_fields: [NewProcessId, NewProcessName, CreatorProcessId, CreatorProcessName, ProcessCommandLine, SubjectLogonId]
+    investigative_value: "Process start, subject, creator, and optional command line."
+    common_benign_causes: [software-deployment, administration, user-applications]
+    known_limitations: "Command line is absent unless enabled; fields vary by event version; process IDs are reused."
+    correlate_with: [logon-events, EDR-process-telemetry, Sysmon-1]
+    attack_techniques: []
+    source: microsoft-event-4688
+    last_verified: 2026-07-26
+  - provider: Microsoft-Windows-PowerShell
+    channel: Microsoft-Windows-PowerShell/Operational
+    event_id: 4104
+    event_name: Script block logging
+    windows_versions: [windows-powershell-5.1, powershell-7-windows]
+    required_audit_policy: null
+    required_configuration: Enable Script Block Logging
+    important_fields: [ScriptBlockText, ScriptBlockId, Path]
+    investigative_value: "Reconstructs processed script blocks when logging is enabled."
+    common_benign_causes: [administration, automation, software-management]
+    known_limitations: "May contain secrets; long scripts span events; absence may mean logging was disabled or lost."
+    correlate_with: [process-creation, AMSI, transcription, module-logging]
+    attack_techniques: []
+    source: microsoft-powershell-logging
+    last_verified: 2026-07-26
+  - provider: Microsoft-Windows-Sysmon
+    channel: Microsoft-Windows-Sysmon/Operational
+    event_id: 1
+    event_name: Process Create
+    windows_versions: [windows-10, windows-11, supported-windows-server]
+    required_audit_policy: null
+    required_configuration: "Install Sysmon and include ProcessCreate in configuration."
+    important_fields: [UtcTime, ProcessGuid, ProcessId, Image, CommandLine, CurrentDirectory, User, LogonGuid, Hashes, ParentProcessGuid, ParentImage, ParentCommandLine]
+    investigative_value: "Detailed process creation and stable GUID-based correlation."
+    common_benign_causes: [all-process-execution]
+    known_limitations: "Coverage and fields depend on installed version and configuration; event is not an alert."
+    correlate_with: [Sysmon-3, Sysmon-7, Sysmon-10, Security-4688]
+    attack_techniques: []
+    source: microsoft-sysmon-15-21
+    last_verified: 2026-07-26
+

@@ -1,0 +1,55 @@
+# Roadmap
+
+Last updated: 2026-07-26
+
+## Completed
+
+- [x] Phase 1 repository, MkDocs Material configuration, governance, safety statement
+- [x] Source register with current NIST, CISA, MITRE, and Microsoft anchors
+- [x] Required front-matter schema and content/source/ATT&CK validators
+- [x] CI for build, lint, links, YAML, and scheduled freshness review
+- [x] First-response, preparation, triage, scoping, evidence, containment, eradication,
+      recovery, and lessons-learned core chapters
+- [x] Verified starter event and artifact catalogs
+- [x] Incident and evidence templates
+
+## Phase 2 expansion
+
+- [ ] Legal/privacy jurisdiction profiles (counsel review required)
+- [ ] Complete RACI examples for small, medium, and multinational organizations
+- [ ] Printable one-page references beyond first responder
+
+## Phase 3: Windows evidence and telemetry
+
+- [ ] Full artifact catalog with laboratory validation across supported Windows builds
+- [ ] Event catalog expansion; every event must retain a primary source and test record
+- [ ] Complete process, persistence, authentication, network, AD, AD CS investigations
+- [ ] Memory acquisition decision guide (tool-specific instructions require legal approval)
+
+## Phase 4: data theft and exfiltration
+
+- [ ] Baseline program, sequence analytics, confidence model
+- [ ] Tested SPL, KQL, Sigma examples for all 20 required scenarios
+- [ ] Synthetic-data exercises
+
+## Phase 5: threat playbooks
+
+- [ ] Implement and lab-test the 56 requested standalone playbooks
+
+## Phase 6: uncommon techniques and coordinated eviction
+
+- [ ] Specialist deep dives and validated evidence paths
+- [ ] Coordinated eviction plans for AD, AD CS, federation, cloud, and edge compromise
+
+## Phase 7: exercises and release
+
+- [ ] Safe labs, cross-version tests, external-link review, PDF accessibility review
+- [ ] Replace repository `OWNER` placeholders after publication target is known
+
+## Unresolved research
+
+- Product retention and schema vary by license, configuration, and release; product
+  pages will state assumptions and verification dates.
+- Event IDs without current primary documentation remain excluded, not guessed.
+- Firmware and edge-device response requires vendor and specialist procedures.
+

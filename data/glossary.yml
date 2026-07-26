@@ -1,0 +1,10 @@
+terms:
+  - term: observation
+    definition: "What a source or investigator recorded without interpretation."
+  - term: assessment
+    definition: "A reasoned interpretation tied to observations and confidence."
+  - term: patient zero
+    definition: "The initial compromised entity; it must not be equated with the first known entity."
+  - term: coordinated eviction
+    definition: "Synchronized removal of attacker access across identities, systems, trust, network, and cloud."
+

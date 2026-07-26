@@ -1,0 +1,9 @@
+type: object
+required: [sources]
+properties:
+  sources:
+    type: array
+    items:
+      type: object
+      required: [id, title, publisher, url, publication_date, last_updated, accessed_date, source_type, authority_level, applies_to, supersedes, review_due, notes]
+

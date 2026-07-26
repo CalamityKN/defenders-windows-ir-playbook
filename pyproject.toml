@@ -1,0 +1,10 @@
+[project]
+name = "defenders-windows-ir-playbook"
+version = "0.1.0"
+requires-python = ">=3.11"
+license = { text = "CC-BY-4.0" }
+dependencies = ["PyYAML>=6.0.2", "jsonschema>=4.25.0", "requests>=2.32.4"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+

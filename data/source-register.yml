@@ -1,0 +1,93 @@
+sources:
+  - id: nist-sp-800-61r3
+    title: "Incident Response Recommendations and Considerations for Cybersecurity Risk Management"
+    publisher: NIST
+    url: https://doi.org/10.6028/NIST.SP.800-61r3
+    publication_date: 2025-04-03
+    last_updated: 2025-04-03
+    accessed_date: 2026-07-26
+    source_type: standard
+    authority_level: primary
+    applies_to: [incident-response, cybersecurity-risk-management]
+    supersedes: nist-sp-800-61r2
+    review_due: 2027-01-26
+    notes: "Primary framework; integrates incident response across all CSF 2.0 Functions."
+  - id: nist-csf-2
+    title: "The NIST Cybersecurity Framework (CSF) 2.0"
+    publisher: NIST
+    url: https://doi.org/10.6028/NIST.CSWP.29
+    publication_date: 2024-02-26
+    last_updated: 2024-02-26
+    accessed_date: 2026-07-26
+    source_type: framework
+    authority_level: primary
+    applies_to: [govern, identify, protect, detect, respond, recover]
+    supersedes: nist-csf-1.1
+    review_due: 2027-01-26
+    notes: "Outcome taxonomy; not a prescriptive implementation standard."
+  - id: mitre-attack-v19
+    title: "MITRE ATT&CK Enterprise v19.1"
+    publisher: MITRE
+    url: https://github.com/mitre-attack/attack-stix-data/blob/master/enterprise-attack/enterprise-attack.json
+    publication_date: 2026-04-28
+    last_updated: 2026-06-01
+    accessed_date: 2026-07-26
+    source_type: knowledge-base
+    authority_level: primary
+    applies_to: [attack-mappings, detections, threat-hunting]
+    supersedes: mitre-attack-v18
+    review_due: 2026-10-28
+    notes: "Validate IDs from official STIX; release page identifies v19 as current."
+  - id: cisa-federal-ir-playbook
+    title: "Federal Government Cybersecurity Incident and Vulnerability Response Playbooks"
+    publisher: CISA
+    url: https://www.cisa.gov/sites/default/files/publications/Federal_Government_Cybersecurity_Incident_and_Vulnerability_Response_Playbooks_508C_1.pdf
+    publication_date: 2021-11-16
+    last_updated: 2021-11-16
+    accessed_date: 2026-07-26
+    source_type: government-guidance
+    authority_level: primary
+    applies_to: [incident-response, coordination, containment]
+    supersedes: null
+    review_due: 2027-01-26
+    notes: "Federal scope; broader operational practices are reusable."
+  - id: microsoft-event-4688
+    title: "4688(S) A new process has been created"
+    publisher: Microsoft
+    url: https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4688
+    publication_date: 2017-05-10
+    last_updated: 2021-09-15
+    accessed_date: 2026-07-26
+    source_type: vendor-documentation
+    authority_level: primary
+    applies_to: [windows, process-creation, event-log]
+    supersedes: null
+    review_due: 2027-01-26
+    notes: "Command line requires separate policy and may expose sensitive arguments."
+  - id: microsoft-powershell-logging
+    title: "about_Logging"
+    publisher: Microsoft
+    url: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_logging
+    publication_date: null
+    last_updated: 2025-09-17
+    accessed_date: 2026-07-26
+    source_type: vendor-documentation
+    authority_level: primary
+    applies_to: [powershell, script-block-logging]
+    supersedes: null
+    review_due: 2027-01-26
+    notes: "Documents Operational event 4104 and privacy considerations."
+  - id: microsoft-sysmon-15-21
+    title: "Sysmon v15.21"
+    publisher: Microsoft Sysinternals
+    url: https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon
+    publication_date: 2026-06-17
+    last_updated: 2026-06-17
+    accessed_date: 2026-07-26
+    source_type: vendor-documentation
+    authority_level: primary
+    applies_to: [windows, sysmon, telemetry]
+    supersedes: microsoft-sysmon-15-20
+    review_due: 2026-12-17
+    notes: "Events are observational; configuration controls coverage and volume."
+

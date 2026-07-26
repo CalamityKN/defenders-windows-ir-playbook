@@ -1,0 +1,58 @@
+site_name: Defender's Windows Incident Response Playbook
+site_description: Evidence-driven Windows incident response field manual
+repo_url: https://github.com/OWNER/defenders-windows-ir-playbook
+edit_uri: edit/main/docs/
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - navigation.indexes
+    - navigation.top
+    - search.highlight
+    - content.code.copy
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+plugins:
+  - search
+  - tags
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tasklist:
+      custom_checkbox: true
+nav:
+  - Home: index.md
+  - Quick start: quick-start/first-response.md
+  - Preparation: preparation/readiness.md
+  - Triage:
+      - Initial triage: triage/initial-triage.md
+      - Scoping: triage/scoping.md
+  - Investigation: investigation/process-execution.md
+  - Evidence: evidence/handling.md
+  - Telemetry: telemetry/event-catalog.md
+  - Containment: containment/decision-framework.md
+  - Eradication: eradication/eradication.md
+  - Recovery: recovery/recovery-validation.md
+  - Lessons learned: recovery/lessons-learned.md
+  - Standards:
+      - Style and evidence: appendices/style-guide.md
+      - Sources: references/sources.md
+
