@@ -12,19 +12,25 @@ Last updated: 2026-07-26
       recovery, and lessons-learned core chapters
 - [x] Verified starter event and artifact catalogs
 - [x] Incident and evidence templates
+- [x] Phase 2 role/authority model and counsel checkpoints
+- [x] Printable host, domain-controller, identity, evidence, and recovery references
+- [x] Phase 3 authentication, persistence, network, and Active Directory investigation guides
+- [x] Forensic artifact-family guide and expanded source-backed event catalog
+- [x] Generated telemetry, ATT&CK, checklist, validation, and source-age reports
 
-## Phase 2 expansion
+## Phase 2 remaining
 
 - [ ] Legal/privacy jurisdiction profiles (counsel review required)
-- [ ] Complete RACI examples for small, medium, and multinational organizations
-- [ ] Printable one-page references beyond first responder
+- [x] Complete RACI examples for small, medium, and multinational organizations
+- [x] Printable one-page references beyond first responder
 
 ## Phase 3: Windows evidence and telemetry
 
 - [ ] Full artifact catalog with laboratory validation across supported Windows builds
 - [ ] Event catalog expansion; every event must retain a primary source and test record
-- [ ] Complete process, persistence, authentication, network, AD, AD CS investigations
+- [x] Complete process, persistence, authentication, network, AD, AD CS investigation foundations
 - [ ] Memory acquisition decision guide (tool-specific instructions require legal approval)
+- [ ] Laboratory validation across representative Windows 10/11 and Server 2019/2022/2025 images
 
 ## Phase 4: data theft and exfiltration
 
@@ -52,4 +58,3 @@ Last updated: 2026-07-26
   pages will state assumptions and verification dates.
 - Event IDs without current primary documentation remain excluded, not guessed.
 - Firmware and edge-device response requires vendor and specialist procedures.
-

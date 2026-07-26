@@ -90,4 +90,68 @@ sources:
     supersedes: microsoft-sysmon-15-20
     review_due: 2026-12-17
     notes: "Events are observational; configuration controls coverage and volume."
-
+  - id: microsoft-advanced-audit-policy
+    title: "Advanced Audit Policy Configuration settings"
+    publisher: Microsoft
+    url: https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/advanced-audit-policy-configuration
+    publication_date: null
+    last_updated: 2025-05-20
+    accessed_date: 2026-07-26
+    source_type: vendor-documentation
+    authority_level: primary
+    applies_to: [windows-server, active-directory, security-auditing]
+    supersedes: null
+    review_due: 2027-01-26
+    notes: "Current Windows Server audit-policy reference; event volume and defaults vary by subcategory."
+  - id: microsoft-audit-logon
+    title: "Audit Logon"
+    publisher: Microsoft
+    url: https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/audit-logon
+    publication_date: null
+    last_updated: 2021-09-06
+    accessed_date: 2026-07-26
+    source_type: vendor-documentation
+    authority_level: primary
+    applies_to: [windows, authentication, security-event-log]
+    supersedes: null
+    review_due: 2027-01-26
+    notes: "Documents logon events including 4624, 4625, and 4648."
+  - id: microsoft-sentinel-event-sets
+    title: "Windows security event sets that can be sent to Microsoft Sentinel"
+    publisher: Microsoft
+    url: https://learn.microsoft.com/en-us/azure/sentinel/windows-security-event-id-reference
+    publication_date: null
+    last_updated: 2026-05-14
+    accessed_date: 2026-07-26
+    source_type: vendor-documentation
+    authority_level: primary
+    applies_to: [windows-security-events, microsoft-sentinel, collection]
+    supersedes: null
+    review_due: 2027-01-26
+    notes: "Collection-set reference, not proof that an event is enabled or present."
+  - id: microsoft-mdi-event-auditing
+    title: "Configure Windows event auditing for Microsoft Defender for Identity"
+    publisher: Microsoft
+    url: https://learn.microsoft.com/en-us/defender-for-identity/deploy/configure-windows-event-collection
+    publication_date: null
+    last_updated: 2026-06-20
+    accessed_date: 2026-07-26
+    source_type: vendor-documentation
+    authority_level: primary
+    applies_to: [active-directory, audit-policy, directory-service-changes]
+    supersedes: null
+    review_due: 2027-01-26
+    notes: "Documents policy dependencies for 4662, 4728-series, 5136, and related events."
+  - id: microsoft-kerberos-rc4
+    title: "Detect and Remediate RC4 Usage in Kerberos"
+    publisher: Microsoft
+    url: https://learn.microsoft.com/en-us/windows-server/security/kerberos/detect-remediate-rc4-kerberos
+    publication_date: null
+    last_updated: 2026-02-12
+    accessed_date: 2026-07-26
+    source_type: vendor-documentation
+    authority_level: primary
+    applies_to: [active-directory, kerberos, encryption]
+    supersedes: null
+    review_due: 2027-01-26
+    notes: "Field availability depends on Windows Server version and updates."

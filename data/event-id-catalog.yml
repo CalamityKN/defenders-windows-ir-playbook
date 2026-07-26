@@ -44,4 +44,123 @@ events:
     attack_techniques: []
     source: microsoft-sysmon-15-21
     last_verified: 2026-07-26
-
+  - provider: Microsoft-Windows-Security-Auditing
+    channel: Security
+    event_id: 4624
+    event_name: An account was successfully logged on
+    windows_versions: [windows-10, windows-11, supported-windows-server]
+    required_audit_policy: Audit Logon
+    required_configuration: "Enable success auditing on the target computer."
+    important_fields: [TargetUserSid, TargetUserName, TargetDomainName, TargetLogonId, LogonType, LogonProcessName, AuthenticationPackageName, WorkstationName, IpAddress, IpPort]
+    investigative_value: "Target-host logon context and correlation by Logon ID."
+    common_benign_causes: [interactive-logon, network-access, services, scheduled-tasks, remote-administration]
+    known_limitations: "Generated on the accessed computer; field presence and source semantics vary by logon type and version."
+    correlate_with: [Security-4648, Security-4672, Security-4688, Kerberos, VPN, RDP, EDR]
+    attack_techniques: []
+    source: microsoft-audit-logon
+    last_verified: 2026-07-26
+  - provider: Microsoft-Windows-Security-Auditing
+    channel: Security
+    event_id: 4625
+    event_name: An account failed to log on
+    windows_versions: [windows-10, windows-11, supported-windows-server]
+    required_audit_policy: Audit Logon
+    required_configuration: "Enable failure auditing on the target computer."
+    important_fields: [TargetUserName, TargetDomainName, LogonType, Status, SubStatus, FailureReason, WorkstationName, IpAddress, IpPort]
+    investigative_value: "Failed target-host logon with reason and source context."
+    common_benign_causes: [stale-passwords, mapped-drives, services, user-error, scanners]
+    known_limitations: "Failure reason and source may be incomplete; repeated events alone do not prove spraying."
+    correlate_with: [credential-validation, Kerberos-failures, VPN, source-host, successful-logons]
+    attack_techniques: []
+    source: microsoft-audit-logon
+    last_verified: 2026-07-26
+  - provider: Microsoft-Windows-Security-Auditing
+    channel: Security
+    event_id: 4648
+    event_name: A logon was attempted using explicit credentials
+    windows_versions: [windows-10, windows-11, supported-windows-server]
+    required_audit_policy: Audit Logon
+    required_configuration: "Enable success auditing."
+    important_fields: [SubjectUserName, SubjectLogonId, TargetUserName, TargetServerName, ProcessId, ProcessName, IpAddress, IpPort]
+    investigative_value: "Use of supplied credentials by a process, suitable for correlation."
+    common_benign_causes: [runas, scheduled-tasks, services, management-tools]
+    known_limitations: "Does not by itself establish credential theft, successful target authentication, or human intent."
+    correlate_with: [Security-4624, Security-4688, target-authentication, EDR]
+    attack_techniques: []
+    source: microsoft-audit-logon
+    last_verified: 2026-07-26
+  - provider: Microsoft-Windows-Security-Auditing
+    channel: Security
+    event_id: 4768
+    event_name: A Kerberos authentication ticket was requested
+    windows_versions: [supported-windows-server-domain-controller]
+    required_audit_policy: Audit Kerberos Authentication Service
+    required_configuration: "Enable applicable success/failure auditing on domain controllers."
+    important_fields: [TargetUserName, TargetDomainName, TargetSid, ServiceName, TicketOptions, Status, TicketEncryptionType, IpAddress, IpPort]
+    investigative_value: "TGT request at a KDC."
+    common_benign_causes: [domain-authentication, ticket-renewal]
+    known_limitations: "Generated on KDCs; fields and encryption capability details vary by version and updates."
+    correlate_with: [Security-4769, Security-4624, endpoint, VPN, identity-provider]
+    attack_techniques: []
+    source: microsoft-advanced-audit-policy
+    last_verified: 2026-07-26
+  - provider: Microsoft-Windows-Security-Auditing
+    channel: Security
+    event_id: 4769
+    event_name: A Kerberos service ticket was requested
+    windows_versions: [supported-windows-server-domain-controller]
+    required_audit_policy: Audit Kerberos Service Ticket Operations
+    required_configuration: "Enable success auditing on domain controllers; expect high volume."
+    important_fields: [TargetUserName, ServiceName, ServiceSid, TicketOptions, TicketEncryptionType, IpAddress, IpPort, Status]
+    investigative_value: "Service-ticket request tying an account and source to a service principal."
+    common_benign_causes: [normal-domain-resource-access]
+    known_limitations: "High volume; service naming and field availability vary; ticket request is not proof of resource use."
+    correlate_with: [Security-4768, target-logon, service-logs, network, endpoint]
+    attack_techniques: []
+    source: microsoft-advanced-audit-policy
+    last_verified: 2026-07-26
+  - provider: Microsoft-Windows-Security-Auditing
+    channel: Security
+    event_id: 4720
+    event_name: A user account was created
+    windows_versions: [windows-10, windows-11, supported-windows-server]
+    required_audit_policy: Audit User Account Management
+    required_configuration: "Enable success auditing."
+    important_fields: [SubjectUserName, SubjectLogonId, TargetUserName, TargetSid, SamAccountName, UserPrincipalName, UserAccountControl]
+    investigative_value: "Account creation with actor and new-account context."
+    common_benign_causes: [joiner-process, application-installation, local-administration, automation]
+    known_limitations: "Creation may be authorized; some fields may be unset and require directory-state correlation."
+    correlate_with: [group-changes, Security-4624, Security-4688, directory-audit, change-ticket]
+    attack_techniques: []
+    source: microsoft-advanced-audit-policy
+    last_verified: 2026-07-26
+  - provider: Microsoft-Windows-Security-Auditing
+    channel: Security
+    event_id: 5136
+    event_name: A directory service object was modified
+    windows_versions: [supported-windows-server-domain-controller]
+    required_audit_policy: Audit Directory Service Changes
+    required_configuration: "Enable auditing and appropriate object SACLs."
+    important_fields: [SubjectUserName, SubjectLogonId, ObjectDN, ObjectGUID, ObjectClass, AttributeLDAPDisplayName, AttributeValue, OperationType, CorrelationID]
+    investigative_value: "Attribute-level Active Directory modification context."
+    common_benign_causes: [identity-lifecycle, GPO, administration, synchronization, applications]
+    known_limitations: "Depends on auditing/SACLs; multi-value and paired change interpretation requires care."
+    correlate_with: [Security-4624, Security-4688, group-events, directory-state, change-ticket]
+    attack_techniques: []
+    source: microsoft-mdi-event-auditing
+    last_verified: 2026-07-26
+  - provider: Microsoft-Windows-Security-Auditing
+    channel: Security
+    event_id: 4698
+    event_name: A scheduled task was created
+    windows_versions: [windows-10, windows-11, supported-windows-server]
+    required_audit_policy: Audit Other Object Access Events
+    required_configuration: "Enable success auditing."
+    important_fields: [SubjectUserName, SubjectLogonId, TaskName, TaskContent, ClientProcessId, ParentProcessId, FQDN]
+    investigative_value: "Task creation and XML definition where supported."
+    common_benign_causes: [software-installation, management, backup, administration]
+    known_limitations: "Field set varies by event version; creation alone does not prove execution or malicious intent."
+    correlate_with: [TaskScheduler-Operational, process-creation, task-files, registry, change-ticket]
+    attack_techniques: []
+    source: microsoft-sentinel-event-sets
+    last_verified: 2026-07-26

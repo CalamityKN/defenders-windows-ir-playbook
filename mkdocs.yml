@@ -42,17 +42,29 @@ nav:
   - Home: index.md
   - Quick start: quick-start/first-response.md
   - Preparation: preparation/readiness.md
+  - Roles and authority: preparation/roles-and-authority.md
   - Triage:
       - Initial triage: triage/initial-triage.md
       - Scoping: triage/scoping.md
   - Investigation: investigation/process-execution.md
+  - Investigations:
+      - Authentication: investigation/authentication.md
+      - Persistence: investigation/persistence.md
+      - Network: investigation/network.md
+      - Active Directory: investigation/active-directory.md
   - Evidence: evidence/handling.md
+  - Forensic artifacts: evidence/artifact-guide.md
   - Telemetry: telemetry/event-catalog.md
   - Containment: containment/decision-framework.md
   - Eradication: eradication/eradication.md
   - Recovery: recovery/recovery-validation.md
   - Lessons learned: recovery/lessons-learned.md
+  - Field references:
+      - Host triage: quick-start/host-triage-card.md
+      - Domain controller: quick-start/domain-controller-card.md
+      - Identity compromise: quick-start/identity-compromise-card.md
+      - Evidence preservation: quick-start/evidence-preservation-card.md
+      - Recovery: quick-start/recovery-card.md
   - Standards:
       - Style and evidence: appendices/style-guide.md
       - Sources: references/sources.md
-

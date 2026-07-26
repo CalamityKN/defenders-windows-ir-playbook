@@ -58,6 +58,12 @@ def main() -> int:
         except (KeyError, ValueError):
             errors.append(f"{rel}: invalid review_due")
         text = path.read_text(encoding="utf-8")
+        for match in re.finditer(r"```powershell\n.*?```", text, re.DOTALL | re.IGNORECASE):
+            context = text[match.end(): match.end() + 1800].lower()
+            required_labels = ("collects:", "elevation:", "state change:", "output:", "preservation:", "limitation:")
+            missing = [label for label in required_labels if label not in context]
+            if missing:
+                errors.append(f"{rel}: PowerShell block missing command-quality labels: {', '.join(missing)}")
         for number, line in enumerate(text.splitlines(), 1):
             if "NEEDS-VALIDATION" in line:
                 needs_validation.append(f"{rel}:{number}: {line.strip()}")
