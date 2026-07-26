@@ -59,6 +59,7 @@ nav:
       - Detection engineering: exfiltration/detection-engineering.md
       - Validation exercise: exercises/synthetic-exfiltration.md
       - Field card: quick-start/exfiltration-card.md
+  - Threat playbooks: playbooks/index.md
   - Telemetry: telemetry/event-catalog.md
   - Containment: containment/decision-framework.md
   - Eradication: eradication/eradication.md

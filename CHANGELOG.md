@@ -21,6 +21,12 @@ All notable changes follow Keep a Changelog principles.
   email, removable media, remote sessions, backups, DNS, and low-and-slow transfer.
 - Bounded Defender XDR KQL and Splunk SPL examples and a test-status Sigma building block.
 - Safe synthetic file-read, archive, and internal-transfer validation exercise.
+- Structured threat-playbook schema and generator.
+- Fifty-six standalone playbooks spanning endpoint, identity, Active Directory, AD CS,
+  lateral movement, server applications, cloud, exfiltration, ransomware, supply chain,
+  security-tool tampering, nation-state tradecraft, telemetry loss, and firmware/edge risk.
+- Playbook catalog index plus automated count, identifier, uniqueness, required-field,
+  rendered-section, and source validation.
 
 ### Changed
 

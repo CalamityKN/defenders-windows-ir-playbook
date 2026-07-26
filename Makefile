@@ -1,5 +1,6 @@
 .PHONY: validate build serve
 validate:
+	python scripts/generate_playbooks.py
 	python scripts/validate_content.py
 	python scripts/validate_sources.py
 	python scripts/validate_attack_mappings.py

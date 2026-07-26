@@ -1,0 +1,32 @@
+type: object
+required: [schema_version, common, playbooks]
+properties:
+  schema_version: {const: 1}
+  common:
+    type: object
+    required: [platforms, telemetry, nist_csf, sources]
+  playbooks:
+    type: array
+    minItems: 56
+    maxItems: 56
+    items:
+      type: object
+      required:
+        - id
+        - slug
+        - title
+        - trigger
+        - severity
+        - evidence
+        - questions
+        - scope
+        - containment
+        - eradication
+        - recovery
+        - monitoring
+        - validation
+      properties:
+        id: {type: string, pattern: "^PB-[0-9]{2}$"}
+        slug: {type: string, pattern: "^[a-z0-9-]+$"}
+        title: {type: string, minLength: 3}
+

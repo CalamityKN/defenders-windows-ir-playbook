@@ -1,0 +1,189 @@
+---
+title: Lost Telemetry During an Incident
+description: Operational response playbook for lost telemetry during an incident.
+status: draft
+audience: [tier-1, tier-2, tier-3, incident-responder, threat-hunter, administrator]
+platforms: [windows-10, windows-11, windows-server, active-directory, entra-id, cloud, network]
+telemetry: [endpoint, identity, network, cloud-audit, application]
+attack_tactics: []
+attack_techniques: []
+nist_csf: [DE.AE, RS.MA, RS.AN, RS.MI, RC.RP]
+last_reviewed: 2026-07-26
+review_due: 2026-10-26
+authors: [project-maintainers]
+sources: [nist-sp-800-61r3, cisa-federal-ir-playbook, microsoft-incident-response-overview]
+---
+
+# Lost Telemetry During an Incident
+
+**Playbook ID:** `PB-54`  
+**Operating profile:** Windows, identity, application, cloud, and network evidence as
+applicable. Central read privileges normally suffice; live host acquisition and control
+changes require delegated authority. Fast triage target: 30–90 minutes. Live collection,
+containment, and recovery alter evidence; record every action, UTC time, operator, result,
+approval, and rollback.
+
+## Trigger conditions
+
+Expected endpoint, identity, network, cloud, application, or forwarding evidence is unavailable or unreliable.
+
+## Severity criteria
+
+Critical when loss affects control infrastructure or coincides with active harm; otherwise scope-based.
+
+Escalate immediately for active destructive behavior, safety impact, continuing data theft,
+privileged trust compromise, rapid spread, or crown-jewel access. A single alert or event is
+not proof; record initial confidence and alternatives.
+
+## Immediate actions
+
+- [ ] Preserve the original alert and source-native records.
+- [ ] Establish incident command, trusted communications, UTC timeline, evidence log,
+      decision log, hypothesis log, and initial scope.
+- [ ] Determine active harm, destructive potential, safety impact, and crown-jewel proximity.
+- [ ] Preserve short-retention and volatile evidence before disruptive action when feasible.
+- [ ] Apply the scenario-specific containment consideration below with documented authority.
+
+## Evidence preservation
+
+Sensor/collector health, policy/configuration, ingestion metrics, local buffers, alternate logs, clock, network, vendor status.
+
+Preserve raw and normalized records, configuration proving what telemetry was enabled,
+source clock/offset, tool versions, hashes, and collection impact. Missing telemetry is a
+visibility gap, never proof of absence.
+
+## Questions to answer
+
+What exact time/entities/fields are missing, why, and which alternate sources can bound uncertainty?
+
+Also determine initial access, earliest supported activity, affected credentials/tokens/
+certificates/secrets/sessions, persistence, privilege, movement, data access, whether the
+actor remains active, and the evidence and uncertainty behind each answer.
+
+## Data sources
+
+Use the evidence named above plus:
+
+- endpoint process, file, registry, service, task, driver, module, network, and sensor health;
+- Windows/Sysmon/EDR source-native records and audit configuration;
+- AD/Entra authentication, privilege, directory, application, token, and recovery audit;
+- DNS, DHCP, VPN, proxy, firewall, flow, RDP, SMB, WinRM, email, cloud, and application logs;
+- asset, identity, software, approved-tool, destination, change, and peer-behavior baselines.
+
+## Investigation steps
+
+1. Validate the trigger against raw evidence and configuration.
+2. Build a source-linked UTC timeline and test benign and malicious hypotheses.
+3. Perform the scenario-specific analysis: What exact time/entities/fields are missing, why, and which alternate sources can bound uncertainty?
+4. Correlate identity/session → source device/process → target/resource → network/cloud action.
+5. Search backward for precursor access and forward for consequences, cleanup, and re-entry.
+6. Re-scope after every finding; preserve the query, fields, window, result, and limitations.
+
+## Queries
+
+Use bounded, locally mapped queries. State product, index/table, source type, required fields,
+units, time window, expected output, tuning, false positives, and safe validation. Reuse the
+vendor-neutral correlation patterns in the investigation and exfiltration chapters. Do not
+claim a query is universal. ATT&CK mapping remains empty until validated against official STIX.
+
+## Host commands
+
+Prefer existing central telemetry. If live collection is justified, use the documented
+read-only collection pattern in [Initial host and identity triage](../triage/initial-triage.md).
+Every command must state what it collects, elevation, state change, output, preservation,
+limitations, and safer alternatives. Do not run offensive simulations or state-changing
+remediation commands merely to validate a hypothesis.
+
+## Identity checks
+
+- Review authentication, session/token/certificate/app use, privilege, recovery methods,
+  delegation, service dependencies, and help-desk activity.
+- Identify all identities reachable from or resident on affected systems.
+- Correlate target actions with source identity, device, session, process, and control-plane audit.
+
+## Network checks
+
+- Resolve source/destination through DHCP, VPN, NAT, proxy, virtual networking, and IPv6.
+- Bind connections to process/session where possible; examine DNS, egress, remote-management,
+  lateral movement, staging, and alternate interfaces.
+- Compare destinations and source-target pairs with approved inventory and historical prevalence.
+
+## Cloud checks
+
+- Review sign-ins, applications/service principals, credentials, consent, roles, policies,
+  devices, sharing, mailbox rules, API activity, tenant relationships, and audit retention.
+- Determine whether on-premises compromise provided federation, synchronization, certificate,
+  secret, or administrative access to cloud services.
+
+## Scope expansion logic
+
+Identify all affected sensors, policies, collectors, tenants, channels, parsers, and decisions dependent on them.
+
+Expand on identity, endpoint, server, application, network, cloud, data, time, administrative
+and authentication relationships, shared secrets, shared software/deployment/RMM, persistence,
+indicators, and behavior. First known compromised entity is not automatically patient zero.
+
+## Containment decision
+
+Protect logging plane and preserve remaining/local data; do not delay urgent safety containment solely for visibility.
+
+For every action document objective, preconditions, attacker reaction, operational/evidence
+impact, rollback, approvals, validation, and residual risk. Coordinate identities, sessions,
+tokens, certificates, secrets, endpoints, network, cloud, RMM/deployment, and backups.
+
+## Eradication
+
+Remove malicious or operational cause and restore configuration/connectivity.
+
+Confirm root cause and complete scope first. Preserve evidence. Prefer rebuild when integrity
+cannot be established; a clean tool verdict alone is insufficient.
+
+## Recovery requirements
+
+Generate known events and verify end-to-end collection, parsing, alerting, time, and retention.
+
+Require affirmative evidence that persistence is gone within stated coverage, exposed access
+material is unusable, root cause is remediated, tooling/logging is healthy, backups/restores
+are trustworthy, network paths are controlled, and crown-jewel monitoring is active.
+
+## Monitoring after recovery
+
+Alert on health, ingestion, schema, volume, clock, and policy drift.
+
+Define owner, fields, time window, baseline, expected output, escalation, and review date.
+Negative results are bounded observations, not proof the attacker is absent.
+
+## Reporting requirements
+
+Record facts, observations, assessments, hypotheses, assumptions, gaps, and decisions
+separately. Use Confirmed / High / Moderate / Low / Unknown / Conflicting evidence confidence.
+Link material conclusions to evidence. Obtain legal/privacy/communications approval for
+notification, employee monitoring, content review, external sharing, and attribution.
+
+## ATT&CK mapping
+
+No technique mapping is published for this page until validated from the pinned official
+ATT&CK Enterprise STIX bundle. This is an explicit metadata gap, not zero relevance.
+
+## Validation exercise
+
+Disconnect a disposable lab collector or use vendor health-test facilities.
+
+Use synthetic data, isolated lab systems, dedicated test identities, approved internal
+destinations, and cleanup. Do not deploy malware, dump credentials, establish stealth
+persistence, bypass controls, or transfer real data.
+
+## Analyst checklist
+
+- [ ] Trigger validated against raw evidence and telemetry configuration.
+- [ ] Active harm, severity, command, communications, and evidence logs established.
+- [ ] Identity, host, network, cloud, application, data, and time scope iterated.
+- [ ] Scenario questions answered with evidence, confidence, alternatives, and gaps.
+- [ ] Containment coordinated, approved, reversible where feasible, and independently validated.
+- [ ] Root cause and persistence addressed; rebuild/rotation/revocation decisions documented.
+- [ ] Recovery evidence and re-entry monitoring accepted by accountable owners.
+- [ ] Safe validation result and detection/content improvements tracked.
+
+## References
+
+See the registered source IDs in page front matter and `data/source-register.yml`.

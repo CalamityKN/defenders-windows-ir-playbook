@@ -21,6 +21,8 @@ Last updated: 2026-07-26
 - [x] Twenty structured exfiltration detection scenarios with tuning and safe validation
 - [x] Bounded SPL and Defender XDR KQL examples plus a Sigma correlation building block
 - [x] Safe synthetic read/archive/internal-transfer exercise and printable field card
+- [x] Phase 5 structured schema and 56 scenario-specific standalone threat playbooks
+- [x] Playbook generation, catalog index, required-section validation, and coverage tests
 
 ## Phase 2 remaining
 
@@ -48,7 +50,13 @@ Last updated: 2026-07-26
 
 ## Phase 5: threat playbooks
 
-- [ ] Implement and lab-test the 56 requested standalone playbooks
+- [x] Implement all 56 requested standalone playbooks with triggers, severity, evidence,
+      investigation, identity/network/cloud checks, scope, containment, eradication,
+      recovery, monitoring, reporting, and safe validation exercises
+- [x] Validate catalog identifiers, uniqueness, required scenario fields, rendered sections,
+      front matter, sources, and strict site build
+- [ ] Execute scenario exercises in representative Windows/AD/Entra/M365/infrastructure
+      labs and attach results (Phase 7 release qualification)
 
 ## Phase 6: uncommon techniques and coordinated eviction
 

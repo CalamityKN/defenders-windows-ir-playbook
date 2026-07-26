@@ -1,6 +1,7 @@
 from pathlib import Path
 
 import yaml
+from jsonschema import Draft202012Validator
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -62,3 +63,33 @@ def test_sigma_rule_has_required_quality_fields():
     assert required <= rule.keys()
     assert rule["status"] in {"experimental", "test", "stable", "deprecated", "unsupported"}
     assert rule["level"] in {"informational", "low", "medium", "high", "critical"}
+
+
+def test_playbook_catalog_has_56_ordered_unique_complete_records():
+    data = yaml.safe_load((ROOT / "data/playbook-catalog.yml").read_text(encoding="utf-8"))
+    schema = yaml.safe_load(
+        (ROOT / "data/playbook-catalog.schema.yml").read_text(encoding="utf-8")
+    )
+    assert not list(Draft202012Validator(schema).iter_errors(data))
+    playbooks = data["playbooks"]
+    assert [item["id"] for item in playbooks] == [f"PB-{number:02d}" for number in range(1, 57)]
+    assert len({item["slug"] for item in playbooks}) == 56
+    assert len({item["title"] for item in playbooks}) == 56
+
+
+def test_rendered_playbooks_have_all_operational_sections():
+    data = yaml.safe_load((ROOT / "data/playbook-catalog.yml").read_text(encoding="utf-8"))
+    headings = {
+        "## Trigger conditions", "## Severity criteria", "## Immediate actions",
+        "## Evidence preservation", "## Questions to answer", "## Data sources",
+        "## Investigation steps", "## Queries", "## Host commands",
+        "## Identity checks", "## Network checks", "## Cloud checks",
+        "## Scope expansion logic", "## Containment decision", "## Eradication",
+        "## Recovery requirements", "## Monitoring after recovery",
+        "## Reporting requirements", "## ATT&CK mapping", "## Validation exercise",
+        "## Analyst checklist", "## References",
+    }
+    for record in data["playbooks"]:
+        path = ROOT / "docs/playbooks" / f"{record['slug']}.md"
+        text = path.read_text(encoding="utf-8")
+        assert all(heading in text for heading in headings)

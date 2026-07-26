@@ -207,3 +207,68 @@ sources:
     supersedes: null
     review_due: 2027-01-26
     notes: "Backend mappings and field availability must be tested locally."
+  - id: cisa-stopransomware-2023
+    title: "#StopRansomware Guide"
+    publisher: CISA
+    url: https://www.cisa.gov/resources-tools/resources/stopransomware-guide
+    publication_date: 2023-09-01
+    last_updated: 2023-10-19
+    accessed_date: 2026-07-26
+    source_type: government-guidance
+    authority_level: primary
+    applies_to: [ransomware, data-extortion, response, recovery]
+    supersedes: cisa-ransomware-guide-2020
+    review_due: 2027-01-26
+    notes: "Response checklist emphasizes coordinated isolation, preservation, and recovery."
+  - id: microsoft-ad-forest-recovery
+    title: "Active Directory Forest Recovery - Identify the problem"
+    publisher: Microsoft
+    url: https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/forest-recovery-guide/ad-forest-recovery-identify-the-problem
+    publication_date: null
+    last_updated: 2024-11-01
+    accessed_date: 2026-07-26
+    source_type: vendor-documentation
+    authority_level: primary
+    applies_to: [active-directory, forest-recovery, domain-controller]
+    supersedes: null
+    review_due: 2027-01-26
+    notes: "Security compromise recovery requires Microsoft or qualified specialist support."
+  - id: microsoft-planning-for-compromise
+    title: "Planning for compromise"
+    publisher: Microsoft
+    url: https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/planning-for-compromise
+    publication_date: null
+    last_updated: 2025-05-20
+    accessed_date: 2026-07-26
+    source_type: vendor-documentation
+    authority_level: primary
+    applies_to: [active-directory, compromise, secure-recovery]
+    supersedes: null
+    review_due: 2027-01-26
+    notes: "AD modifications replicate; a newly installed DC does not remove malicious directory state."
+  - id: microsoft-entra-recoverability
+    title: "Plan for tenant recoverability"
+    publisher: Microsoft
+    url: https://learn.microsoft.com/en-us/entra/architecture/recoverability-tenant
+    publication_date: null
+    last_updated: 2026-06-20
+    accessed_date: 2026-07-26
+    source_type: vendor-documentation
+    authority_level: primary
+    applies_to: [entra-id, tenant-recovery, identity]
+    supersedes: null
+    review_due: 2026-10-26
+    notes: "Recovery depends on known-good configuration, audit evidence, and emergency access."
+  - id: microsoft-incident-response-overview
+    title: "Incident response overview"
+    publisher: Microsoft
+    url: https://learn.microsoft.com/en-us/security/operations/incident-response-overview
+    publication_date: null
+    last_updated: 2024-10-01
+    accessed_date: 2026-07-26
+    source_type: vendor-documentation
+    authority_level: primary
+    applies_to: [incident-response, endpoint, identity, cloud]
+    supersedes: null
+    review_due: 2027-01-26
+    notes: "Containment choices may reveal the investigation and should be coordinated."
