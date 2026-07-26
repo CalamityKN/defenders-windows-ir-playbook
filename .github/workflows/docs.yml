@@ -18,6 +18,7 @@ jobs:
       - run: python scripts/validate_content.py
       - run: python scripts/validate_sources.py
       - run: python scripts/validate_attack_mappings.py
+      - run: python scripts/check_internal_links.py
       - run: python scripts/generate_coverage_reports.py
       - run: python scripts/generate_checklist_index.py
       - run: pytest

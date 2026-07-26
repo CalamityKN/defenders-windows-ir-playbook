@@ -29,6 +29,16 @@ python scripts/validate_attack_mappings.py
 mkdocs serve
 ```
 
+Optional single-file PDF:
+
+```text
+python -m pip install -r requirements-pdf.txt
+python scripts/build_pdf.py
+```
+
+The PDF renderer requires native WeasyPrint libraries. HTML and Markdown are canonical;
+inspect any release PDF for pagination, links, selectable text, contrast, and accessibility.
+
 ## Safety
 
 This project is defensive. Commands are collection-focused and document elevation,
@@ -53,4 +63,3 @@ Code snippets are intentionally minimal and are distributed under the same licen
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). Security guidance changes require sources,
 validation notes, and reviewer sign-off.
-

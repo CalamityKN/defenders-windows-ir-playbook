@@ -73,7 +73,14 @@ Last updated: 2026-07-26
 
 ## Phase 7: exercises and release
 
-- [ ] Safe labs, cross-version tests, external-link review, PDF accessibility review
+- [x] Safe lab procedures for endpoint, authentication/remoting, sensor/retention, DNS,
+      cloud audit, containment/recovery, synthetic transfer, and coordinated eviction
+- [x] Exercise-result evidence template and release-qualification matrix
+- [x] Automated internal link/anchor checking and registered-source URL review tooling
+- [x] Optional pinned PDF configuration and build entry point
+- [ ] Execute cross-version/product exercises and attach reviewed result records
+- [ ] Render PDF on a runner with required GObject/Pango libraries and complete visual/
+      accessibility review
 - [ ] Replace repository `OWNER` placeholders after publication target is known
 
 ## Unresolved research

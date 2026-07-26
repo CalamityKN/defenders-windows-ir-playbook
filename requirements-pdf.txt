@@ -1,0 +1,3 @@
+-r requirements.txt
+mkdocs-with-pdf==0.9.3
+

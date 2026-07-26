@@ -67,6 +67,17 @@ nav:
       - Virtualization, edge, and firmware: uncommon-techniques/virtualization-edge-firmware.md
       - Long-dwell intrusions: uncommon-techniques/long-dwell.md
       - Coordinated eviction: uncommon-techniques/coordinated-eviction.md
+  - Exercises:
+      - Program and results: exercises/index.md
+      - Endpoint telemetry: exercises/endpoint-telemetry.md
+      - Authentication and remoting: exercises/authentication-remoting.md
+      - Sensor and retention: exercises/sensor-retention.md
+      - DNS analytics: exercises/dns-analytics.md
+      - Cloud audit: exercises/cloud-audit.md
+      - Containment and recovery: exercises/containment-recovery.md
+      - Synthetic exfiltration: exercises/synthetic-exfiltration.md
+      - Coordinated-eviction tabletop: exercises/coordinated-eviction-tabletop.md
+  - Release qualification: appendices/release-qualification.md
   - Telemetry: telemetry/event-catalog.md
   - Containment: containment/decision-framework.md
   - Eradication: eradication/eradication.md

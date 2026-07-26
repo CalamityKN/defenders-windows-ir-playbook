@@ -4,6 +4,8 @@ All notable changes follow Keep a Changelog principles.
 
 ## [Unreleased]
 
+## [0.1.0-rc1] - 2026-07-26
+
 ### Added
 
 - Repository and MkDocs platform.
@@ -34,6 +36,14 @@ All notable changes follow Keep a Changelog principles.
   cumulative behavior, and bounded negative evidence.
 - Coordinated-eviction readiness gates, synchronized action matrix, stop conditions,
   independent validation, staged restoration, and re-entry monitoring.
+- Safe validation suite for endpoint telemetry, authentication/remoting, sensor health and
+  retention, DNS analytics, cloud audit, containment/recovery, synthetic transfer, and
+  coordinated-eviction tabletop.
+- Exercise-result template and release-qualification matrix separating automated, CI,
+  enterprise-lab, PDF, and publication gates.
+- Offline internal-link/anchor validator and registered-source URL review tool.
+- Optional pinned MkDocs single-PDF workflow; native rendering dependencies and manual
+  accessibility review are explicitly documented release gates.
 
 ### Changed
 

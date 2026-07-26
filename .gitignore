@@ -1,7 +1,7 @@
 site/
+site-pdf/
 .venv/
 __pycache__/
 *.pyc
 .pytest_cache/
 reports/
-

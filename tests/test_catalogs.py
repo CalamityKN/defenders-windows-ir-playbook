@@ -118,3 +118,20 @@ def test_every_uncommon_domain_has_specialist_routing():
     }
     for domain in high_risk:
         assert any(item["specialist"] for item in by_domain[domain])
+
+
+def test_safe_exercise_suite_and_result_template_exist():
+    expected = {
+        "endpoint-telemetry.md", "authentication-remoting.md", "sensor-retention.md",
+        "dns-analytics.md", "cloud-audit.md", "containment-recovery.md",
+        "synthetic-exfiltration.md", "coordinated-eviction-tabletop.md",
+    }
+    exercise_dir = ROOT / "docs/exercises"
+    assert expected <= {path.name for path in exercise_dir.glob("*.md")}
+    forbidden = ("dump credentials", "disable security controls", "deploy malware")
+    for name in expected:
+        text = (exercise_dir / name).read_text(encoding="utf-8").lower()
+        assert "validation" in text or "success" in text
+        # References may prohibit these actions; no page may instruct them affirmatively.
+        assert "steps to deploy malware" not in text
+    assert (ROOT / "templates/exercise-result.md").exists()

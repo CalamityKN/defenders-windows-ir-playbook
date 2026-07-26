@@ -1,0 +1,13 @@
+INHERIT: mkdocs.yml
+site_dir: site-pdf
+plugins:
+  - search
+  - tags
+  - with-pdf:
+      author: Defender's Windows Incident Response Playbook contributors
+      copyright: CC BY 4.0
+      cover: true
+      back_cover: true
+      toc_title: Contents
+      output_path: pdf/defenders-windows-ir-playbook.pdf
+
